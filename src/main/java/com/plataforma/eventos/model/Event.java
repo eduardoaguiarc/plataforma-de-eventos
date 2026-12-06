@@ -1,6 +1,6 @@
 package com.plataforma.eventos.model;
 
-import com.plataforma.eventos.enums.TipoEvento;
+import com.plataforma.eventos.enums.EventType;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
@@ -18,31 +18,29 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class Evento {
+public class Event {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @NotBlank
-    private String nome;
+    private String name;
 
-    private String descricao;
+    private String description;
 
     private String imageUrl;
 
-    private LocalDateTime data;
+    private LocalDateTime date;
 
-    //private Localizacao local;
+    // private Location location;
 
     @Enumerated(EnumType.STRING)
-    private TipoEvento tipoEvento;
+    private EventType eventType;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "event_category_id")
+    private EventCategory eventCategory;
 
-    @ManyToOne
-    @JoinColumn(name = "categoria_do_evento_id")
-    private CategoriaDoEvento categoriaDoEvento;
-
-    @OneToMany(mappedBy = "evento", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<NivelIngresso> nivelIngressos = new ArrayList<>();
-
+    @OneToMany(mappedBy = "event", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<TicketTier> ticketTiers = new ArrayList<>();
 }

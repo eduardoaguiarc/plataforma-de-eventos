@@ -17,16 +17,16 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class CategoriaDoEvento {
+public class EventCategory {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @NotBlank
     @Column(unique = true)
-    private String nome;
+    private String name;
 
-    @OneToMany(mappedBy = "categoriaDoEvento")
+    @OneToMany(mappedBy = "eventCategory")
     @JsonIgnore
-    private List<Evento> eventos = new ArrayList<>();
+    private List<Event> events = new ArrayList<>();
 }

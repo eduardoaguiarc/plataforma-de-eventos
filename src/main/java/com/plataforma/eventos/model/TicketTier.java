@@ -16,22 +16,22 @@ import java.math.BigDecimal;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class NivelIngresso {
+public class TicketTier {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @NotBlank
-    private String nome;
+    private String name;
 
-    private BigDecimal preco;
+    private BigDecimal price;
 
-    private Integer quantidadeTotal;
+    private Integer totalQuantity;
 
-    private Integer quantidadeDisponivel;
+    private Integer availableQuantity;
 
-    @ManyToOne
-    @JoinColumn(name = "evento_id")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "event_id")
     @JsonIgnore
-    private Evento evento;
+    private Event event;
 }
